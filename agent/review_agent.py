@@ -7,6 +7,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 from github_integration.pr_fetcher import fetch_pr_diff
 from agent.diff_parser import parse_diff
 from agent.bug_detector import detect_bugs
+from agent.comment_poster import post_review_comments  # ← add this
 
 def run_review():
     print("=" * 50)
@@ -26,6 +27,10 @@ def run_review():
     # Step 3 - Detect bugs
     print("\n[3/3] Analyzing with Gemini...")
     issues = detect_bugs(parsed_chunks)
+
+    # Step 4 - Post comments        # ← add this
+    print("\n[4/4] Posting comments to GitHub...")
+    post_review_comments(issues)
 
     # Print results
     print("\n" + "=" * 50)

@@ -65,18 +65,36 @@ def parse_gemini_response(raw_text, filename):
             continue
 
         issue = {"filename": filename}
+        current_field = None
+        current_value = []
 
         for line in block.split("\n"):
             if line.startswith("ISSUE:"):
                 issue["title"] = line.replace("ISSUE:", "").strip()
+                current_field = None
             elif line.startswith("SEVERITY:"):
                 issue["severity"] = line.replace("SEVERITY:", "").strip()
+                current_field = None
             elif line.startswith("LINE:"):
                 issue["line"] = line.replace("LINE:", "").strip()
+                current_field = None
             elif line.startswith("DESCRIPTION:"):
-                issue["description"] = line.replace("DESCRIPTION:", "").strip()
+                current_value = [line.replace("DESCRIPTION:", "").strip()]
+                current_field = "description"
             elif line.startswith("FIX:"):
-                issue["fix"] = line.replace("FIX:", "").strip()
+                # Save previous field if any
+                if current_field:
+                    issue[current_field] = " ".join(current_value).strip()
+                current_value = [line.replace("FIX:", "").strip()]
+                current_field = "fix"
+            else:
+                # Continuation of current field
+                if current_field and line.strip():
+                    current_value.append(line.strip())
+
+        # Save last field
+        if current_field:
+            issue[current_field] = " ".join(current_value).strip()
 
         if "title" in issue and "description" in issue:
             issues.append(issue)
