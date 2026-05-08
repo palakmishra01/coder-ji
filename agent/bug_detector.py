@@ -38,10 +38,10 @@ FIX: <the corrected code snippet>
 
 If no issues found, just write: NO ISSUES FOUND
 """
-
+ 
         response = client.models.generate_content(
-            model="gemini-2.0-flash-lite",
-            contents="say hello" 
+            model="gemini-2.5-flash",
+            contents=prompt
         )
         raw = response.text
 
