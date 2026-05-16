@@ -21,21 +21,21 @@ An AI-powered code review agent that automatically analyzes GitHub Pull Requests
 | Automation | GitHub Actions |
 | Language | Python 3.11 |
 | Config | python-dotenv |
-
+ 
 ## 📁 Project Structure
-coder-ji/
-├── agent/
-│   ├── review_agent.py      # Main pipeline entry point
-│   ├── diff_parser.py       # Parses raw PR diffs into structured chunks
-│   ├── bug_detector.py      # Gemini AI analysis and issue detection
-│   └── comment_poster.py    # Posts review comments to GitHub
-├── github_integration/
-│   └── pr_fetcher.py        # Fetches PR metadata and diffs
-├── .github/
-│   └── workflows/
-│       └── ai-review.yml    # GitHub Actions workflow
-└── requirements.txt
 
+    coder-ji/
+    ├── agent/
+    │   ├── review_agent.py      # Main pipeline entry point
+    │   ├── diff_parser.py       # Parses raw PR diffs into structured chunks
+    │   ├── bug_detector.py      # Gemini AI analysis and issue detection
+    │   └── comment_poster.py    # Posts review comments to GitHub
+    ├── github_integration/
+    │   └── pr_fetcher.py        # Fetches PR metadata and diffs
+    ├── .github/
+    │   └── workflows/
+    │       └── ai-review.yml    # GitHub Actions workflow
+    └── requirements.txt
 
 
 
